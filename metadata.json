@@ -1,0 +1,6 @@
+{
+  "name": "Bakery Facilities",
+  "description": "Premium B2B bakery solutions and equipment company landing page featuring interactive scroll animations and product showcases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

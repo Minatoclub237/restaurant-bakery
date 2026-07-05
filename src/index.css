@@ -1,0 +1,86 @@
+/* Fonts are loaded via <link> in index.html (preconnect + display=swap) for
+   faster, lower-shift rendering. Kept out of CSS to avoid a render-blocking @import. */
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Open Sans", sans-serif;
+  --font-accent: "Instrument Serif", serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-luxurious: "Luxurious Script", cursive;
+  
+  --color-gold: #CB9D06;
+}
+
+:root {
+  --background: 0 0% 9%;
+  --foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 9%;
+  --secondary: 0 0% 97%;
+  --muted: 0 0% 20%;
+  --muted-foreground: 0 0% 75%;
+  --accent: 0 0% 15%;
+  --border: 0 0% 20%;
+  --radius: 2px;
+  --hero-cta-bg: 0 0% 97.3%;
+  --hero-cta-text: 0 0% 9%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #171717; /* match background variable */
+  color: #ffffff;
+  overflow-x: hidden;
+  /* Crisp, "very good" font rendering across engines */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+/* Fluid, ligature-rich rendering for the serif display headings so type scales
+   smoothly between breakpoints and stays legible on very wide / narrow viewports. */
+.font-accent {
+  font-feature-settings: "liga" 1, "clig" 1;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Split Character Styling */
+.split-char {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+  display: inline-block;
+  transform-origin: center bottom;
+}
+
+/* Marquee Styles */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
